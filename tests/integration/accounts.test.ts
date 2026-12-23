@@ -1,15 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { buildApp } from "../../src/app.js";
 import { createTransaction, type Transaction } from "../../src/domain/transaction/transaction.js";
-import { InMemoryTransactionRepository } from "../support/in-memory-transaction-repository.js";
+import { buildTestApp, type TestApp } from "../support/build-test-app.js";
+import type { InMemoryTransactionRepository } from "../support/in-memory-transaction-repository.js";
 
 const TODAY = "2027-01-15";
-let app: Awaited<ReturnType<typeof buildApp>>;
+let app: TestApp;
 let repository: InMemoryTransactionRepository;
 
 beforeEach(async () => {
-  repository = new InMemoryTransactionRepository();
-  app = await buildApp({ transactionRepository: repository, today: () => TODAY });
+  ({ app, transactions: repository } = await buildTestApp(TODAY));
 });
 
 afterEach(async () => {

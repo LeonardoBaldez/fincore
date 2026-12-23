@@ -9,20 +9,13 @@ import type {
   PrismaClient,
   Transaction as TransactionRow,
 } from "../generated/prisma/client.js";
+import { toCalendarDate, toDate } from "./date-columns.js";
 
 export class PrismaTransactionRepository implements TransactionRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
   async create(transaction: Transaction) {
-    const { id, status, settlementDate } = transaction;
-    await this.prisma.transaction.create({
-      data: {
-        id,
-        ...toDetailColumns(transaction),
-        status,
-        settlementDate: toNullableDate(settlementDate),
-      },
-    });
+    await this.prisma.transaction.create({ data: toTransactionColumns(transaction) });
   }
 
   async findById(id: string) {
@@ -75,6 +68,16 @@ function toDateRange(from?: CalendarDate, to?: CalendarDate) {
   return { ...(from && { gte: toDate(from) }), ...(to && { lte: toDate(to) }) };
 }
 
+export function toTransactionColumns(transaction: Transaction) {
+  const { id, status, settlementDate } = transaction;
+  return {
+    id,
+    ...toDetailColumns(transaction),
+    status,
+    settlementDate: toNullableDate(settlementDate),
+  };
+}
+
 function toDetailColumns(details: TransactionDetails) {
   const { description, category, type, amountCents, dueDate } = details;
   return { description, category, type, amountCents, dueDate: toDate(dueDate) };
@@ -88,15 +91,6 @@ function toTransaction(row: TransactionRow): Transaction {
   };
 }
 
-/** O Prisma representa colunas DATE como meia-noite em UTC. */
-function toDate(value: CalendarDate) {
-  return new Date(`${value}T00:00:00Z`);
-}
-
 function toNullableDate(value: CalendarDate | null) {
   return value === null ? null : toDate(value);
-}
-
-function toCalendarDate(value: Date): CalendarDate {
-  return value.toISOString().slice(0, 10);
 }

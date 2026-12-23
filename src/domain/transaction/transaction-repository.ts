@@ -1,9 +1,10 @@
 import type { CalendarDate } from "../shared/calendar-date.js";
-import type { Transaction, TransactionStatus, TransactionType } from "./transaction.js";
+import type { EntryType } from "../shared/entry-fields.js";
+import type { Transaction, TransactionStatus } from "./transaction.js";
 
 /** Critérios combinados com "e". Os limites de data são inclusivos. */
 export interface TransactionFilter {
-  type?: TransactionType | undefined;
+  type?: EntryType | undefined;
   status?: TransactionStatus | undefined;
   category?: string | undefined;
   dueFrom?: CalendarDate | undefined;

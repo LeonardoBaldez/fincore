@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { buildApp } from "../../src/app.js";
 import { createTransaction } from "../../src/domain/transaction/transaction.js";
-import { InMemoryTransactionRepository } from "../support/in-memory-transaction-repository.js";
+import { buildTestApp, type TestApp } from "../support/build-test-app.js";
+import type { InMemoryTransactionRepository } from "../support/in-memory-transaction-repository.js";
 
 const UNKNOWN_ID = "00000000-0000-4000-8000-000000000000";
 const body = {
@@ -12,12 +12,11 @@ const body = {
   dueDate: "2027-01-10",
 } as const;
 
-let app: Awaited<ReturnType<typeof buildApp>>;
+let app: TestApp;
 let repository: InMemoryTransactionRepository;
 
 beforeEach(async () => {
-  repository = new InMemoryTransactionRepository();
-  app = await buildApp({ transactionRepository: repository });
+  ({ app, transactions: repository } = await buildTestApp());
 });
 
 afterEach(async () => {
