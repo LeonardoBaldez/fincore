@@ -22,40 +22,25 @@ O domínio não conhece Fastify nem Prisma. Por isso, as regras são testadas se
 ## Pastas
 
 ```text
-prisma/
-  schema.prisma
-  migrations/
+prisma/                 schema e migrations
+public/                 interface web, sem build
 src/
-  domain/
-    transaction/
-      transaction.ts                      regras: criar, editar, liquidar, cancelar, vencida
-      transaction-repository.ts           contrato
-    recurrence/
-      recurrence.ts                       regras: vencimento por mês, meses do período
-      recurrence-repository.ts            contrato
-    report/
-      cash-flow.ts                        regras: realizado, pendente, projetado
-    shared/
-      calendar-date.ts                    data sem hora nem fuso
-      domain-error.ts
-  application/
-    transaction-service.ts
-    recurrence-service.ts
-    report-service.ts
-  http/
-    routes/
-    schemas/
-    error-handler.ts
-  persistence/
-    prisma-client.ts
-    prisma-transaction-repository.ts
-    prisma-recurrence-repository.ts
-  config.ts                               variáveis de ambiente
-  app.ts                                  monta as dependências
-  server.ts                               inicia o servidor
+  domain/               regras puras e contratos
+    transaction/        cadastrar, editar, liquidar, cancelar, vencida
+    account/            contas a pagar e a receber
+    recurrence/         ocorrências por mês
+    report/             fluxo de caixa
+    shared/             datas, meses, campos comuns e erros
+  application/          casos de uso e data de hoje em Brasília
+  http/                 rotas, schemas Zod, erros e CSV
+  persistence/          repositórios Prisma
+  app.ts                monta a API
+  server.ts             conecta o banco e inicia o servidor
 tests/
-  unit/
-  integration/
+  unit/                 regras de negócio
+  integration/          API com repositórios em memória
+  database/             repositórios no PostgreSQL
+  support/              apoio aos testes
 ```
 
 ## Modelo de dados

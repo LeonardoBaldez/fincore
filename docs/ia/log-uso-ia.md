@@ -42,3 +42,19 @@ Ferramenta: Claude Code (modelo Claude Opus 5.6), na extensão do VS Code.
 - **Entendimento:** três rodadas de perguntas. Na primeira, errei quais arquivos mudam ao trocar de banco e se uma conta vencida pode ser cadastrada. Na segunda, errei ao dizer que o banco muda quando a conta vence e pedi explicação sobre cancelamentos simultâneos. Acertei tudo na terceira.
 - **Erros da IA que eu peguei na revisão:** nenhum apontado.
 - **Corrigido pela própria IA:** a mensagem de valor inválido saía em português de Portugal e pouco clara.
+
+## 2026-12-23: Fase 4, funcionalidades 2 a 4
+
+- **O que eu pedi:** contas a pagar e a receber, recorrências e relatórios. Por causa do prazo, pedi para implementar todo o escopo primeiro e deixar a revisão e o estudo para depois (D38).
+- **O que a IA gerou:** o código em `src/` e os testes em `tests/` dessas funcionalidades.
+- **O que eu decidi, alterei ou rejeitei:** decidi D30 a D38. Rejeitei a recomendação da IA de registrar o valor pago na liquidação (D33).
+- **Entendimento:** adiado. Não aprovei previamente os testes destas funcionalidades nem respondi às perguntas de verificação.
+- **Erros da IA que eu peguei na revisão:** revisão pendente.
+
+## 2026-12-23: Fases 5 e 6, diferenciais e entrega
+
+- **O que eu pedi:** todos os diferenciais do escopo e a documentação da entrega.
+- **O que a IA gerou:** exportação em CSV, testes com PostgreSQL, interface em `public/`, `Dockerfile`, CI, README e relatório técnico.
+- **O que eu decidi, alterei ou rejeitei:** escolhi a interface sem framework (D37).
+- **Erros da IA que eu peguei na revisão:** revisão pendente.
+- **Erros da IA encontrados pelas verificações:** a imagem Docker compilava, mas não iniciava, porque o Prisma gerava imports com a extensão errada. O CI revelou o problema.
