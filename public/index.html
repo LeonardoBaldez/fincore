@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinCore</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#visao-geral">Fin<span>Core</span></a>
+      <nav aria-label="Principal">
+        <a href="#visao-geral">Visão geral</a>
+        <a href="#contas">Contas</a>
+        <a href="#transacoes">Transações</a>
+        <a href="#recorrencias">Recorrências</a>
+      </nav>
+      <a class="docs" href="/docs">API</a>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <dialog id="dialog"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="tooltip" role="tooltip" hidden></div>
+  </body>
+</html>

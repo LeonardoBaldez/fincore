@@ -1,0 +1,66 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  // Sem isto, a extensão depende de o tsconfig.json existir na hora de gerar, o que falha no Docker.
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+
+  @@map("transaction_type")
+}
+
+enum TransactionStatus {
+  PENDING
+  SETTLED
+  CANCELED
+
+  @@map("transaction_status")
+}
+
+/// CHECKs escritos à mão na migration: valor positivo e data de liquidação só em liquidadas.
+model Transaction {
+  id             String                @id @default(uuid()) @db.Uuid
+  description    String
+  category       String
+  type           TransactionType
+  amountCents    Int                   @map("amount_cents")
+  dueDate        DateTime              @map("due_date") @db.Date
+  status         TransactionStatus     @default(PENDING)
+  settlementDate DateTime?             @map("settlement_date") @db.Date
+  occurrence     RecurrenceOccurrence?
+
+  @@map("transactions")
+}
+
+/// CHECKs escritos à mão na migration: valor positivo e dia entre 1 e 31.
+model Recurrence {
+  id          String                 @id @default(uuid()) @db.Uuid
+  description String
+  category    String
+  type        TransactionType
+  amountCents Int                    @map("amount_cents")
+  dayOfMonth  Int                    @map("day_of_month")
+  startDate   DateTime               @map("start_date") @db.Date
+  occurrences RecurrenceOccurrence[]
+
+  @@map("recurrences")
+}
+
+/// Memória dos meses já gerados. Permanece quando a transação é removida (D17).
+model RecurrenceOccurrence {
+  recurrenceId  String       @map("recurrence_id") @db.Uuid
+  competence    String
+  transactionId String?      @unique @map("transaction_id") @db.Uuid
+  recurrence    Recurrence   @relation(fields: [recurrenceId], references: [id], onDelete: Cascade)
+  transaction   Transaction? @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+
+  @@id([recurrenceId, competence])
+  @@map("recurrence_occurrences")
+}
