@@ -1,6 +1,6 @@
 # Arquitetura
 
-As decisões citadas (D6 a D24) estão em [ia/decisoes.md](ia/decisoes.md).
+As decisões citadas (D6 a D29) estão em [ia/decisoes.md](ia/decisoes.md).
 
 ## Camadas
 

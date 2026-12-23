@@ -33,3 +33,12 @@ Ferramenta: Claude Code (modelo Claude Opus 5.6), na extensão do VS Code.
 - **O que eu decidi, alterei ou rejeitei:** decidi D23 e D24, escrevi as justificativas de D21 e D22 e preenchi os tempos das Fases 0 e 1.
 - **Erros da IA que eu peguei na revisão:** pendente de revisão.
 - **Dificuldade encontrada:** no Windows, o Vitest falha se o terminal estiver em `c:` (minúsculo). A IA tentou corrigir pela configuração, não funcionou e a mudança foi desfeita. O contorno é usar `C:`.
+
+## 2026-12-23: Fase 4, funcionalidade 1 (CRUD de transações)
+
+- **O que eu pedi:** cadastro, consulta, edição, cancelamento e remoção de transações, seguindo o ciclo completo. Pedi também a publicação do repositório no GitHub.
+- **O que a IA gerou:** os testes em `tests/`, aprovados por mim antes da implementação, e o código em `src/domain/`, `src/application/`, `src/http/` e `src/persistence/prisma-transaction-repository.ts`.
+- **O que eu decidi, alterei ou rejeitei:** decidi D25 a D29. Eu queria recusar o cadastro de conta já vencida e mudei de ideia depois que a IA mostrou o caso do vencimento de ontem lançado hoje (D26). Ao responder às perguntas de entendimento, percebi que editar uma transação liquidada distorce relatórios passados e revi a D16 (D29).
+- **Entendimento:** três rodadas de perguntas. Na primeira, errei quais arquivos mudam ao trocar de banco e se uma conta vencida pode ser cadastrada. Na segunda, errei ao dizer que o banco muda quando a conta vence e pedi explicação sobre cancelamentos simultâneos. Acertei tudo na terceira.
+- **Erros da IA que eu peguei na revisão:** nenhum apontado.
+- **Corrigido pela própria IA:** a mensagem de valor inválido saía em português de Portugal e pouco clara.
