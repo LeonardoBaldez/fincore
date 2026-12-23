@@ -35,6 +35,15 @@ Toda regra de negócio é decidida por mim. A IA apresenta opções e trade-offs
 | D27 | 2026-12-22 | Valor na API | Centavos inteiros (`amountCents`) | Eu | A) centavos inteiros (recomendada pela IA); B) texto decimal | Segui a opção recomendada pela IA |
 | D28 | 2026-12-22 | Limites de texto | Descrição até 200 caracteres e categoria até 50, obrigatórias e não vazias | Eu | A) com limites (recomendada pela IA); B) sem limite máximo | Segui a opção recomendada pela IA |
 | D29 | 2026-12-23 | Edição de liquidadas (revisa D16) | Transação liquidada não pode ser editada, só removida; pendentes e canceladas continuam editáveis | Eu, revendo D16 na etapa de entendimento da funcionalidade 1 | A) bloquear a edição e manter a remoção (recomendada pela IA); B) permitir só a descrição; C) manter a edição livre | Editar uma liquidada pode deixar o relatório do mês passado inconsistente com a realidade |
+| D30 | 2026-12-23 | Contas pendentes e vencidas | A conta vencida aparece só na lista de vencidas; a lista de pendentes traz apenas as que ainda não venceram | Eu | respostas minhas a perguntas abertas | Descrição minha da funcionalidade |
+| D31 | 2026-12-23 | Data de referência | Opcional (padrão: hoje); separa pendentes de vencidas usando o status atual de cada conta | Eu | respostas minhas a perguntas abertas | Descrição minha da funcionalidade |
+| D32 | 2026-12-23 | Totais das contas | Cada consulta traz a lista e as somas a pagar e a receber | Eu | respostas minhas a perguntas abertas | Descrição minha da funcionalidade |
+| D33 | 2026-12-23 | Juros e desconto | Não há; a liquidação usa sempre o valor original | Eu | A) informar o valor pago (recomendada pela IA); B) calcular automaticamente; C) não ter | Eu queria juros e desconto, mas o edital não pede e o prazo é curto |
+| D34 | 2026-12-23 | Primeira ocorrência da recorrência | Vencimentos anteriores à data de início não são gerados | Eu | A) não gerar (recomendada pela IA); B) gerar | Segui a opção recomendada pela IA |
+| D35 | 2026-12-23 | Período da geração | Informado por mês (`2027-01` a `2027-06`) | Eu | A) por mês (recomendada pela IA); B) por data | Segui a opção recomendada pela IA |
+| D36 | 2026-12-23 | Relatório por categoria | Totais gerais, detalhamento por categoria e filtro opcional | Eu | A) totais, detalhamento e filtro (recomendada pela IA); B) só o filtro | Segui a opção recomendada pela IA |
+| D37 | 2026-12-23 | Interface gráfica | HTML, CSS e JavaScript puros, servidos pela API | Eu | A) sem framework (recomendada pela IA); B) React | Segui a opção recomendada pela IA |
+| D38 | 2026-12-23 | Ritmo do projeto | Implementar todo o escopo primeiro e estudar depois. Nas funcionalidades 2 a 4, os testes não passaram pela minha revisão prévia e a etapa de entendimento foi adiada | Eu | manter o ciclo completo; agrupar as etapas (proposta da IA); adiar revisão e estudo | Prazo de entrega no mesmo dia |
 
 ## Pendências
 
