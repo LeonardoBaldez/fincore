@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+dist
+coverage
+src/generated
+docs
+tests
+.env
+*.md
+*.pdf
