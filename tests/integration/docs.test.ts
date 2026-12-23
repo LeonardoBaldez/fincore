@@ -1,11 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildApp } from "../../src/app.js";
+import { InMemoryTransactionRepository } from "../support/in-memory-transaction-repository.js";
 
 describe("documentação da API", () => {
   let app: Awaited<ReturnType<typeof buildApp>>;
 
   beforeAll(async () => {
-    app = await buildApp();
+    app = await buildApp({ transactionRepository: new InMemoryTransactionRepository() });
   });
 
   afterAll(async () => {

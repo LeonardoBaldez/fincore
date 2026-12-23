@@ -1,7 +1,13 @@
 import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
+import { createPrismaClient } from "./persistence/prisma-client.js";
+import { PrismaTransactionRepository } from "./persistence/prisma-transaction-repository.js";
 
 const config = loadConfig();
-const app = await buildApp({ logger: true });
+const prisma = createPrismaClient(config.DATABASE_URL);
+const app = await buildApp(
+  { transactionRepository: new PrismaTransactionRepository(prisma) },
+  { logger: true },
+);
 
 await app.listen({ host: "0.0.0.0", port: config.PORT });

@@ -7,12 +7,24 @@ import {
   validatorCompiler,
   type ZodTypeProvider,
 } from "fastify-type-provider-zod";
+import { z } from "zod";
+import { TransactionService } from "./application/transaction-service.js";
+import type { TransactionRepository } from "./domain/transaction/transaction-repository.js";
+import { registerErrorHandlers } from "./http/error-handler.js";
+import { transactionRoutes } from "./http/routes/transaction-routes.js";
 
-export async function buildApp(options: FastifyServerOptions = {}) {
+z.config(z.locales.pt());
+
+interface Dependencies {
+  transactionRepository: TransactionRepository;
+}
+
+export async function buildApp(dependencies: Dependencies, options: FastifyServerOptions = {}) {
   const app = Fastify(options).withTypeProvider<ZodTypeProvider>();
 
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
+  registerErrorHandlers(app);
 
   await app.register(swagger, {
     openapi: {
@@ -25,6 +37,8 @@ export async function buildApp(options: FastifyServerOptions = {}) {
     transform: jsonSchemaTransform,
   });
   await app.register(swaggerUi, { routePrefix: "/docs" });
+
+  await app.register(transactionRoutes(new TransactionService(dependencies.transactionRepository)));
 
   return app;
 }
