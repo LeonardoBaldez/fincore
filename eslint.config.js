@@ -7,5 +7,22 @@ export default defineConfig(
   { ignores: ["dist", "coverage", "src/generated"] },
   js.configs.recommended,
   tseslint.configs.recommended,
+  {
+    files: ["public/**/*.js"],
+    languageOptions: {
+      globals: Object.fromEntries(
+        [
+          "clearTimeout",
+          "document",
+          "fetch",
+          "FormData",
+          "location",
+          "setTimeout",
+          "window",
+          "URLSearchParams",
+        ].map((name) => [name, "readonly"]),
+      ),
+    },
+  },
   prettier,
 );

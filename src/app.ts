@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+import fastifyStatic from "@fastify/static";
 import swagger from "@fastify/swagger";
 import swaggerUi from "@fastify/swagger-ui";
 import Fastify, { type FastifyServerOptions } from "fastify";
@@ -55,6 +57,10 @@ export async function buildApp(dependencies: Dependencies, options: FastifyServe
   await app.register(recurrenceRoutes(new RecurrenceService(recurrenceRepository)));
   await app.register(accountRoutes(new AccountService(transactionRepository, today)));
   await app.register(reportRoutes(new ReportService(transactionRepository)));
+  await app.register(fastifyStatic, {
+    root: fileURLToPath(new URL("../public", import.meta.url)),
+    wildcard: false,
+  });
 
   return app;
 }
