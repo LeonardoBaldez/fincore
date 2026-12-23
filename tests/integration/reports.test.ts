@@ -84,3 +84,32 @@ describe("GET /reports/cash-flow", () => {
     expect(response.json()).toMatchObject({ error: { code: "VALIDATION_ERROR" } });
   });
 });
+
+describe("GET /reports/cash-flow.csv", () => {
+  it("exporta as categorias e o total no formato do Excel em português", async () => {
+    await create({ category: "=soma(a1)", amountCents: 5 });
+    await create({ category: 'a;"b"', amountCents: 123_456 });
+
+    const response = await app.inject("/reports/cash-flow.csv?from=2027-01-01&to=2027-01-31");
+    const lines = response.body.split("\r\n");
+
+    expect(response.headers["content-type"]).toBe("text/csv; charset=utf-8");
+    expect(response.headers["content-disposition"]).toContain(
+      "fluxo-de-caixa-2027-01-01-a-2027-01-31.csv",
+    );
+    expect(lines[0]).toMatch(/^\uFEFFCategoria;Receitas liquidadas;.*;Saldo projetado$/);
+    expect(lines.slice(1)).toEqual(
+      expect.arrayContaining([
+        "'=soma(a1);0,00;0,00;0,00;0,00;0,05;0,00;0,00;-0,05",
+        '"a;""b""";0,00;0,00;0,00;0,00;1234,56;0,00;0,00;-1234,56',
+      ]),
+    );
+    expect(lines.at(-2)).toBe("Total;0,00;0,00;0,00;0,00;1234,61;0,00;0,00;-1234,61");
+  });
+
+  it("recusa período inválido", async () => {
+    const response = await app.inject("/reports/cash-flow.csv?from=2027-02-01&to=2027-01-01");
+
+    expect(response.statusCode).toBe(400);
+  });
+});
