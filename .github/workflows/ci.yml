@@ -52,3 +52,5 @@ jobs:
       - uses: actions/checkout@v7
       - run: docker compose up --build --detach --wait
       - run: curl --fail http://localhost:3000/transactions
+      - if: failure()
+        run: docker compose logs api
