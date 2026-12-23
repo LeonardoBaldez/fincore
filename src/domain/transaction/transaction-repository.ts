@@ -1,10 +1,22 @@
-import type { Transaction } from "./transaction.js";
+import type { CalendarDate } from "../shared/calendar-date.js";
+import type { Transaction, TransactionStatus, TransactionType } from "./transaction.js";
+
+/** Critérios combinados com "e". Os limites de data são inclusivos. */
+export interface TransactionFilter {
+  type?: TransactionType | undefined;
+  status?: TransactionStatus | undefined;
+  category?: string | undefined;
+  dueFrom?: CalendarDate | undefined;
+  dueTo?: CalendarDate | undefined;
+  settledFrom?: CalendarDate | undefined;
+  settledTo?: CalendarDate | undefined;
+}
 
 export interface TransactionRepository {
   create(transaction: Transaction): Promise<void>;
   findById(id: string): Promise<Transaction | null>;
   /** Ordenada por data de vencimento. */
-  list(): Promise<Transaction[]>;
+  list(filter?: TransactionFilter): Promise<Transaction[]>;
   /** Grava só os campos editáveis. Retorna false se a transação foi liquidada ou removida. */
   saveDetails(transaction: Transaction): Promise<boolean>;
   /** Grava status e data de liquidação só se ainda estiver pendente. Retorna se gravou. */

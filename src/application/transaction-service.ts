@@ -1,15 +1,24 @@
+import type { CalendarDate } from "../domain/shared/calendar-date.js";
 import { ConflictError, NotFoundError } from "../domain/shared/domain-error.js";
-import type { TransactionRepository } from "../domain/transaction/transaction-repository.js";
+import type {
+  TransactionFilter,
+  TransactionRepository,
+} from "../domain/transaction/transaction-repository.js";
 import {
   cancelTransaction,
   createTransaction,
   editTransaction,
+  settleTransaction,
+  type Transaction,
   type TransactionChanges,
   type TransactionDetails,
 } from "../domain/transaction/transaction.js";
 
 export class TransactionService {
-  constructor(private readonly repository: TransactionRepository) {}
+  constructor(
+    private readonly repository: TransactionRepository,
+    private readonly today: () => CalendarDate,
+  ) {}
 
   async create(details: TransactionDetails) {
     const transaction = createTransaction(details);
@@ -17,8 +26,8 @@ export class TransactionService {
     return transaction;
   }
 
-  list() {
-    return this.repository.list();
+  list(filter: TransactionFilter = {}) {
+    return this.repository.list(filter);
   }
 
   async get(id: string) {
@@ -34,13 +43,22 @@ export class TransactionService {
   }
 
   async cancel(id: string) {
-    const canceled = cancelTransaction(await this.get(id));
-    if (!(await this.repository.saveStatus(canceled))) throw changedMeanwhile();
-    return canceled;
+    return this.saveStatus(cancelTransaction(await this.get(id)));
+  }
+
+  async settle(id: string, settlementDate?: CalendarDate) {
+    const today = this.today();
+    return this.saveStatus(settleTransaction(await this.get(id), settlementDate ?? today, today));
   }
 
   async delete(id: string) {
     if (!(await this.repository.delete(id))) throw transactionNotFound();
+  }
+
+  /** O banco confere de novo se está pendente: é o que barra duas operações simultâneas. */
+  private async saveStatus(transaction: Transaction) {
+    if (!(await this.repository.saveStatus(transaction))) throw changedMeanwhile();
+    return transaction;
   }
 }
 

@@ -3,8 +3,10 @@ import { z } from "zod";
 import type { TransactionService } from "../../application/transaction-service.js";
 import { errorSchema } from "../schemas/error-schema.js";
 import {
+  settlementSchema,
   transactionBodySchema,
   transactionChangesSchema,
+  transactionFilterSchema,
   transactionParamsSchema,
   transactionSchema,
 } from "../schemas/transaction-schemas.js";
@@ -31,11 +33,12 @@ export function transactionRoutes(service: TransactionService): FastifyPluginAsy
       {
         schema: {
           tags,
-          summary: "Lista as transações por ordem de vencimento",
-          response: { 200: z.array(transactionSchema) },
+          summary: "Lista as transações por ordem de vencimento, com filtros opcionais",
+          querystring: transactionFilterSchema,
+          response: { 200: z.array(transactionSchema), 400: errorSchema },
         },
       },
-      () => service.list(),
+      (request) => service.list(request.query),
     );
 
     app.get(
@@ -68,6 +71,25 @@ export function transactionRoutes(service: TransactionService): FastifyPluginAsy
         },
       },
       (request) => service.edit(request.params.id, request.body),
+    );
+
+    app.post(
+      "/transactions/:id/settle",
+      {
+        schema: {
+          tags,
+          summary: "Liquida uma transação pendente",
+          params: transactionParamsSchema,
+          body: settlementSchema,
+          response: {
+            200: transactionSchema,
+            400: errorSchema,
+            404: errorSchema,
+            409: errorSchema,
+          },
+        },
+      },
+      (request) => service.settle(request.params.id, request.body?.settlementDate),
     );
 
     app.post(

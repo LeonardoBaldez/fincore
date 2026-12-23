@@ -67,6 +67,28 @@ export function cancelTransaction(transaction: Transaction): Transaction {
   return { ...transaction, status: "CANCELED" };
 }
 
+export function settleTransaction(
+  transaction: Transaction,
+  settlementDate: CalendarDate,
+  today: CalendarDate,
+): Transaction {
+  if (transaction.status === "SETTLED") {
+    throw new ConflictError("A transação já foi liquidada.");
+  }
+  if (transaction.status === "CANCELED") {
+    throw new ConflictError("Uma transação cancelada não pode ser liquidada.");
+  }
+  if (parseCalendarDate(settlementDate) > today) {
+    throw new ValidationError("A data de liquidação não pode ser futura.");
+  }
+  return { ...transaction, status: "SETTLED", settlementDate };
+}
+
+/** Vencida não é um status salvo: depende da data em que se pergunta. */
+export function isOverdue(transaction: Transaction, referenceDate: CalendarDate) {
+  return transaction.status === "PENDING" && transaction.dueDate < referenceDate;
+}
+
 function normalizeDetails(details: TransactionDetails): TransactionDetails {
   return {
     description: parseText("descrição", details.description.trim(), MAX_DESCRIPTION_LENGTH),
@@ -77,7 +99,7 @@ function normalizeDetails(details: TransactionDetails): TransactionDetails {
   };
 }
 
-function normalizeCategory(category: string) {
+export function normalizeCategory(category: string) {
   return category.trim().replace(/\s+/g, " ").toLowerCase();
 }
 

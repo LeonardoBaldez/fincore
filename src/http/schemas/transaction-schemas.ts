@@ -4,6 +4,7 @@ import {
   MAX_AMOUNT_CENTS,
   TRANSACTION_STATUSES,
   TRANSACTION_TYPES,
+  normalizeCategory,
 } from "../../domain/transaction/transaction.js";
 
 /** Valida o formato. Tamanho de texto e normalização ficam no domínio. */
@@ -35,3 +36,20 @@ export const transactionSchema = z.object({
   status: z.enum(TRANSACTION_STATUSES),
   settlementDate: z.iso.date().nullable(),
 });
+
+export const transactionFilterSchema = z.strictObject({
+  type: z.enum(TRANSACTION_TYPES).optional(),
+  status: z.enum(TRANSACTION_STATUSES).optional(),
+  category: z.string().transform(normalizeCategory).optional(),
+  dueFrom: z.iso.date().optional(),
+  dueTo: z.iso.date().optional(),
+});
+
+export const settlementSchema = z
+  .strictObject({
+    settlementDate: z.iso
+      .date()
+      .optional()
+      .meta({ description: "Não pode ser futura. Padrão: hoje, em Brasília" }),
+  })
+  .nullish();

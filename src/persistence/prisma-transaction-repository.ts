@@ -1,7 +1,14 @@
 import type { CalendarDate } from "../domain/shared/calendar-date.js";
-import type { TransactionRepository } from "../domain/transaction/transaction-repository.js";
+import type {
+  TransactionFilter,
+  TransactionRepository,
+} from "../domain/transaction/transaction-repository.js";
 import type { Transaction, TransactionDetails } from "../domain/transaction/transaction.js";
-import type { PrismaClient, Transaction as TransactionRow } from "../generated/prisma/client.js";
+import type {
+  Prisma,
+  PrismaClient,
+  Transaction as TransactionRow,
+} from "../generated/prisma/client.js";
 
 export class PrismaTransactionRepository implements TransactionRepository {
   constructor(private readonly prisma: PrismaClient) {}
@@ -23,8 +30,9 @@ export class PrismaTransactionRepository implements TransactionRepository {
     return row && toTransaction(row);
   }
 
-  async list() {
+  async list(filter: TransactionFilter = {}) {
     const rows = await this.prisma.transaction.findMany({
+      where: toWhere(filter),
       orderBy: [{ dueDate: "asc" }, { id: "asc" }],
     });
     return rows.map(toTransaction);
@@ -50,6 +58,21 @@ export class PrismaTransactionRepository implements TransactionRepository {
     const { count } = await this.prisma.transaction.deleteMany({ where: { id } });
     return count > 0;
   }
+}
+
+function toWhere(filter: TransactionFilter): Prisma.TransactionWhereInput {
+  const { type, status, category, dueFrom, dueTo, settledFrom, settledTo } = filter;
+  return {
+    ...(type && { type }),
+    ...(status && { status }),
+    ...(category && { category }),
+    ...((dueFrom || dueTo) && { dueDate: toDateRange(dueFrom, dueTo) }),
+    ...((settledFrom || settledTo) && { settlementDate: toDateRange(settledFrom, settledTo) }),
+  };
+}
+
+function toDateRange(from?: CalendarDate, to?: CalendarDate) {
+  return { ...(from && { gte: toDate(from) }), ...(to && { lte: toDate(to) }) };
 }
 
 function toDetailColumns(details: TransactionDetails) {

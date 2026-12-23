@@ -4,6 +4,8 @@ import {
   cancelTransaction,
   createTransaction,
   editTransaction,
+  isOverdue,
+  settleTransaction,
   type Transaction,
 } from "../../../src/domain/transaction/transaction.js";
 
@@ -161,5 +163,53 @@ describe("cancelar", () => {
     ["já cancelada", canceled],
   ])("recusa transação %s (D8)", (_case, build) => {
     expect(() => cancelTransaction(build())).toThrow(ConflictError);
+  });
+});
+
+describe("liquidar", () => {
+  const today = "2027-01-15";
+
+  it.each([
+    ["hoje", today],
+    ["antes do vencimento", "2027-01-05"],
+    ["depois do vencimento", "2027-01-12"],
+  ])("aceita data de liquidação %s", (_case, settlementDate) => {
+    const original = pending();
+
+    expect(settleTransaction(original, settlementDate, today)).toEqual({
+      ...original,
+      status: "SETTLED",
+      settlementDate,
+    });
+  });
+
+  it("recusa data futura (D9)", () => {
+    expect(() => settleTransaction(pending(), "2027-01-16", today)).toThrow(ValidationError);
+  });
+
+  it("recusa data inexistente", () => {
+    expect(() => settleTransaction(pending(), "2026-02-30", today)).toThrow(ValidationError);
+  });
+
+  it.each([
+    ["já liquidada", settled],
+    ["cancelada", canceled],
+  ])("recusa transação %s (D8)", (_case, build) => {
+    expect(() => settleTransaction(build(), today, today)).toThrow(ConflictError);
+  });
+});
+
+describe("vencida (D7)", () => {
+  it.each([
+    ["véspera do vencimento", "2027-01-09", false],
+    ["dia do vencimento", "2027-01-10", false],
+    ["dia seguinte ao vencimento", "2027-01-11", true],
+  ])("pendente: %s", (_case, referenceDate, expected) => {
+    expect(isOverdue(pending(), referenceDate)).toBe(expected);
+  });
+
+  it("liquidada e cancelada nunca estão vencidas", () => {
+    expect(isOverdue(settled(), "2030-01-01")).toBe(false);
+    expect(isOverdue(canceled(), "2030-01-01")).toBe(false);
   });
 });

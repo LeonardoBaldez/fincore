@@ -8,18 +8,25 @@ import {
   type ZodTypeProvider,
 } from "fastify-type-provider-zod";
 import { z } from "zod";
+import { AccountService } from "./application/account-service.js";
+import { todayInBrasilia } from "./application/clock.js";
 import { TransactionService } from "./application/transaction-service.js";
+import type { CalendarDate } from "./domain/shared/calendar-date.js";
 import type { TransactionRepository } from "./domain/transaction/transaction-repository.js";
 import { registerErrorHandlers } from "./http/error-handler.js";
+import { accountRoutes } from "./http/routes/account-routes.js";
 import { transactionRoutes } from "./http/routes/transaction-routes.js";
 
 z.config(z.locales.pt());
 
 interface Dependencies {
   transactionRepository: TransactionRepository;
+  /** Substituível nos testes. */
+  today?: () => CalendarDate;
 }
 
 export async function buildApp(dependencies: Dependencies, options: FastifyServerOptions = {}) {
+  const { transactionRepository, today = todayInBrasilia } = dependencies;
   const app = Fastify(options).withTypeProvider<ZodTypeProvider>();
 
   app.setValidatorCompiler(validatorCompiler);
@@ -38,7 +45,8 @@ export async function buildApp(dependencies: Dependencies, options: FastifyServe
   });
   await app.register(swaggerUi, { routePrefix: "/docs" });
 
-  await app.register(transactionRoutes(new TransactionService(dependencies.transactionRepository)));
+  await app.register(transactionRoutes(new TransactionService(transactionRepository, today)));
+  await app.register(accountRoutes(new AccountService(transactionRepository, today)));
 
   return app;
 }

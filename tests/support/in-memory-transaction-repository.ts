@@ -1,4 +1,7 @@
-import type { TransactionRepository } from "../../src/domain/transaction/transaction-repository.js";
+import type {
+  TransactionFilter,
+  TransactionRepository,
+} from "../../src/domain/transaction/transaction-repository.js";
 import type { Transaction } from "../../src/domain/transaction/transaction.js";
 
 export class InMemoryTransactionRepository implements TransactionRepository {
@@ -12,8 +15,10 @@ export class InMemoryTransactionRepository implements TransactionRepository {
     return this.items.get(id) ?? null;
   }
 
-  async list() {
-    return [...this.items.values()].sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+  async list(filter: TransactionFilter = {}) {
+    return [...this.items.values()]
+      .filter((item) => matches(item, filter))
+      .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
   }
 
   /** Grava só os campos editáveis. Retorna false se a transação foi liquidada ou removida. */
@@ -37,4 +42,18 @@ export class InMemoryTransactionRepository implements TransactionRepository {
   async delete(id: string) {
     return this.items.delete(id);
   }
+}
+
+function matches(item: Transaction, filter: TransactionFilter) {
+  const { type, status, category, dueFrom, dueTo, settledFrom, settledTo } = filter;
+  const settled = item.settlementDate;
+  return (
+    (!type || item.type === type) &&
+    (!status || item.status === status) &&
+    (!category || item.category === category) &&
+    (!dueFrom || item.dueDate >= dueFrom) &&
+    (!dueTo || item.dueDate <= dueTo) &&
+    (!settledFrom || (settled !== null && settled >= settledFrom)) &&
+    (!settledTo || (settled !== null && settled <= settledTo))
+  );
 }
