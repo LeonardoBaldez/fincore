@@ -11,6 +11,7 @@ import { z } from "zod";
 import { AccountService } from "./application/account-service.js";
 import { todayInBrasilia } from "./application/clock.js";
 import { RecurrenceService } from "./application/recurrence-service.js";
+import { ReportService } from "./application/report-service.js";
 import { TransactionService } from "./application/transaction-service.js";
 import type { RecurrenceRepository } from "./domain/recurrence/recurrence-repository.js";
 import type { CalendarDate } from "./domain/shared/calendar-date.js";
@@ -18,6 +19,7 @@ import type { TransactionRepository } from "./domain/transaction/transaction-rep
 import { registerErrorHandlers } from "./http/error-handler.js";
 import { accountRoutes } from "./http/routes/account-routes.js";
 import { recurrenceRoutes } from "./http/routes/recurrence-routes.js";
+import { reportRoutes } from "./http/routes/report-routes.js";
 import { transactionRoutes } from "./http/routes/transaction-routes.js";
 
 z.config(z.locales.pt());
@@ -52,6 +54,7 @@ export async function buildApp(dependencies: Dependencies, options: FastifyServe
   await app.register(transactionRoutes(new TransactionService(transactionRepository, today)));
   await app.register(recurrenceRoutes(new RecurrenceService(recurrenceRepository)));
   await app.register(accountRoutes(new AccountService(transactionRepository, today)));
+  await app.register(reportRoutes(new ReportService(transactionRepository)));
 
   return app;
 }
