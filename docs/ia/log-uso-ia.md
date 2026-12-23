@@ -25,3 +25,11 @@ Ferramenta: Claude Code (modelo Claude Opus 5.6), na extensão do VS Code.
 - **O que a IA gerou:** 11 perguntas com opções e trade-offs, 3 perguntas de esclarecimento e `docs/arquitetura.md`. Nenhum código.
 - **O que eu decidi, alterei ou rejeitei:** decidi D6 a D22 e aprovei a modelagem. Rejeitei a recomendação da IA de bloquear a edição e a remoção de transações liquidadas (D16). Escolhi inicialmente o vencimento como data de todas as métricas e mudei para liquidação no realizado depois que a IA apontou o conflito com o edital (D15).
 - **Erros da IA que eu peguei na revisão:** pendente de revisão.
+
+## 2026-12-22: Fase 3, infraestrutura
+
+- **O que eu pedi:** instalação das dependências autorizadas, `docker-compose.yml` com o banco, schema e migration a partir das minhas decisões, configuração de testes e esqueleto do Swagger. Pedi também que a IA preenchesse os tempos das fases.
+- **O que a IA gerou:** `package.json`, `docker-compose.yml`, configurações de TypeScript, ESLint, Prettier, Vitest e Prisma, `prisma/`, `src/app.ts`, `src/server.ts`, `src/config.ts`, `src/persistence/prisma-client.ts` e `tests/integration/docs.test.ts`. Nenhuma regra de negócio em código; as restrições de integridade estão na migration.
+- **O que eu decidi, alterei ou rejeitei:** decidi D23 e D24, escrevi as justificativas de D21 e D22 e preenchi os tempos das Fases 0 e 1.
+- **Erros da IA que eu peguei na revisão:** pendente de revisão.
+- **Dificuldade encontrada:** no Windows, o Vitest falha se o terminal estiver em `c:` (minúsculo). A IA tentou corrigir pela configuração, não funcionou e a mudança foi desfeita. O contorno é usar `C:`.

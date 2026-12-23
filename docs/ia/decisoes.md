@@ -26,15 +26,14 @@ Toda regra de negócio é decidida por mim. A IA apresenta opções e trade-offs
 | D18 | 2026-12-22 | Correção da data de liquidação | Não é editável; para corrigir, remove-se a transação e lança-se de novo | Eu | manter fora da edição (proposta da IA); permitir editar | Concordei com a proposta da IA |
 | D19 | 2026-12-22 | Idioma | Código e banco em inglês; mensagens de erro e documentação em português | Eu | proposta única da IA | Concordei com a proposta da IA |
 | D20 | 2026-12-22 | Transações canceladas nos relatórios | Ficam fora de todos os totais | Eu | consequência da fórmula de D12 | Concordei com a proposta da IA |
-| D21 | 2026-12-22 | Pendentes na projeção (complementa D12) | Entram todos os pendentes com vencimento até o fim do período, mesmo os anteriores ao período que ainda não venceram | Eu | incluir; não incluir | a preencher por mim |
-| D22 | 2026-12-22 | Fuso de "hoje" | Horário de Brasília (`America/Sao_Paulo`) | Eu | pergunta aberta | a preencher por mim |
+| D21 | 2026-12-22 | Pendentes na projeção (complementa D12) | Entram todos os pendentes com vencimento até o fim do período, mesmo os anteriores ao período que ainda não venceram | Eu | incluir; não incluir | Enquanto não for liquidada o sistema não pode liquidar previamente |
+| D22 | 2026-12-22 | Fuso de "hoje" | Horário de Brasília (`America/Sao_Paulo`) | Eu | pergunta aberta | Horário padrão |
+| D23 | 2026-12-22 | Limite da geração de recorrências | Cada geração cobre no máximo 12 meses do período pedido; a recorrência tem data de início e não expira | Eu | A) 12 meses a partir do início da recorrência; B) 12 meses por período pedido (recomendada pela IA) | Não encher o banco |
+| D24 | 2026-12-22 | Edição e remoção de uma recorrência | As ocorrências já geradas não mudam; a edição vale só para as próximas gerações | Eu | A) nada muda nas geradas (recomendada pela IA); B) as pendentes acompanham | Segui a opção recomendada pela IA |
 
 ## Pendências
 
-| ID | Assunto | Situação |
-| --- | --- | --- |
-| P4 | Limite de um ano da recorrência | Defini que a geração vai até 1 ano após a data de início, para não encher o banco. Falta confirmar se o limite conta do início da recorrência ou do período pedido |
-| P5 | Edição e remoção de uma recorrência | Falta definir o que acontece com as ocorrências já geradas |
+Nenhuma.
 
 ## Regras já fixadas pelo edital
 

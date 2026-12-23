@@ -1,6 +1,6 @@
 # Arquitetura
 
-As decisões citadas (D6 a D22) estão em [ia/decisoes.md](ia/decisoes.md).
+As decisões citadas (D6 a D24) estão em [ia/decisoes.md](ia/decisoes.md).
 
 ## Camadas
 
@@ -47,8 +47,10 @@ src/
     schemas/
     error-handler.ts
   persistence/
+    prisma-client.ts
     prisma-transaction-repository.ts
     prisma-recurrence-repository.ts
+  config.ts                               variáveis de ambiente
   app.ts                                  monta as dependências
   server.ts                               inicia o servidor
 tests/
@@ -80,6 +82,7 @@ erDiagram
         enum type
         int amount_cents
         int day_of_month
+        date start_date
     }
     RECURRENCE_OCCURRENCE {
         uuid recurrence_id PK
