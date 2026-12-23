@@ -18,3 +18,10 @@ Ferramenta: Claude Code (modelo Claude Opus 5.6), na extensão do VS Code.
 - **O que a IA gerou:** comparação de três combinações, consulta das versões atuais no npm e atualização dos arquivos em `docs/ia/`. Nenhum código e nenhuma dependência instalada.
 - **O que eu decidi, alterei ou rejeitei:** aceitei a stack recomendada (D4) e a fixação de versões (D5). Escrevi as justificativas de D1 e D2, e a IA as adaptou para o registro.
 - **Erros da IA que eu peguei na revisão:** nenhum apontado.
+
+## 2026-12-22: Fase 2, modelagem
+
+- **O que eu pedi:** perguntas de decisão sobre a modelagem, estrutura de pastas por camadas e diagrama Mermaid.
+- **O que a IA gerou:** 11 perguntas com opções e trade-offs, 3 perguntas de esclarecimento e `docs/arquitetura.md`. Nenhum código.
+- **O que eu decidi, alterei ou rejeitei:** decidi D6 a D22 e aprovei a modelagem. Rejeitei a recomendação da IA de bloquear a edição e a remoção de transações liquidadas (D16). Escolhi inicialmente o vencimento como data de todas as métricas e mudei para liquidação no realizado depois que a IA apontou o conflito com o edital (D15).
+- **Erros da IA que eu peguei na revisão:** pendente de revisão.
